@@ -79,6 +79,33 @@ for the missing ones.
 \strong{Dates.} The sub-unit file is from 2026-09-24, the owner (legal unit)
 file from 2026-06-19, so \code{eier_navn} can lag a summer ownership change.
 }
+\section{Joining with register data}{
+
+The key is \code{orgnr}, the nine-digit org number of the store as a sub-unit
+(virksomhet). Nav's person-firm register (\code{tiltak_arb_samlet} on S) holds
+the host firm in \code{bedrift_org_nr}, and a check on S (2026-09-25) showed
+that this is the virksomhet number, not the owner's: three test stores hit
+on \code{orgnr}, none on \code{eier_orgnr}. Aa-inntekt (\code{aa_inntekt_kol}) carries
+both \code{virksomhet_nr} and \code{foretak_nr}; join on \code{virksomhet_nr}.
+
+Convert the register key to character before joining, and left-join from
+this table so that stores without participants stay in as zeros:
+\preformatted{
+df_verter <- read.csv("firm_program_2025.csv", colClasses = "character")
+df <- merge(dagligvare, df_verter, by.x = "orgnr", by.y = "org", all.x = TRUE)
+df$n_pers_total[is.na(df$n_pers_total)] <- 0
+}
+Two cautions. Aa-inntekt and the Nav register go back to 2007, this table
+is a 2026 snapshot, so stores that closed or were re-registered before 2026
+will not match; expect the match rate to fall with the age of the placement
+(on S, 76 percent of 2015 host firms matched Aa the same year). And an
+exported table with cells under a threshold suppressed (\code{NA}) must be read
+as three states: absent means zero, \code{NA} means small, a number means exact.
+
+For a map, use \code{lat}/\code{lon} with \code{nav_kontor} on the same projection; the
+phd-data script \verb{butikker/R/2026-09-27_04_oslo_map.R} is a worked example.
+}
+
 \examples{
 # Stores per group
 sort(table(dagligvare$gruppe), decreasing = TRUE)

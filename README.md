@@ -156,6 +156,8 @@ d <- dagligvare[!dagligvare$kiosk & substr(dagligvare$geo_kvalitet, 1, 1) %in% c
 - **Kiosker** (Narvesen, 7-Eleven, Mix) deler næringskoden og er med, flagget med `kiosk`.
 - **`geo_kvalitet`** sier hvordan koordinaten ble funnet: `A_*` gatenøyaktig (88 %), `B_fuzzy`, `C_postnr` (postnummer-sentroide), `D_ingen`. Se `?dagligvare`.
 
+**Kobling mot registerdata (S):** nøkkelen er `orgnr` = virksomhetsnummer. `bedrift_org_nr` i Navs person-virksomhet-register er virksomhetsnummer (sjekket på S 2026-09-25), `aa_inntekt_kol` har `virksomhet_nr`. Konverter til `character`, left-join *fra* `dagligvare` slik at butikker uten deltakere blir null. Se `?dagligvare`, avsnittet «Joining with register data». For `nav_kontor` er nøkkelen `enhet_nr` (behold ledende null), se `?nav_kontor`.
+
 **Kilde:** [Enhetsregisteret](https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html) (NLOD), [Kartverkets adresse-API](https://ws.geonorge.no/adresser/v1) (CC BY 4.0). Uttrekk og geokoding i `phd-data/butikker/`, prep i `data-raw/prep_dagligvare.R`.
 
 ## Funksjoner

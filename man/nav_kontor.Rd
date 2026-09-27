@@ -66,6 +66,26 @@ Every local office has at least one public reception point
 least one weekday open without appointment. Details per reception point
 are in \link{nav_mottak}.
 }
+\section{Joining with register data}{
+
+The key is \code{enhet_nr}, the four-digit NORG unit number. Arena and the DVH
+tables on S identify the user's office by this code (to be confirmed on S;
+the county prefix and length match). Keep it as character with the
+leading zero: an office code stored numeric turns \code{"0328"} into \code{328}, and
+\code{match()} then finds nothing. Fix with \code{sprintf("\\\%04d", kode)} before
+joining.
+
+Offices are a 2026 snapshot. Arena codes from before the municipal
+mergers (2018 to 2020) can refer to offices that have since merged;
+unmatched codes are expected for older years and should be counted, not
+silently dropped. The municipality number here follows the 2024 scheme.
+
+For firms, join \code{dagligvare} or any Brreg table on the municipality number
+to get the office's catchment at municipal level, or compute distances from
+\code{lat}/\code{lon}. Oslo has 15 offices in one municipality, so there the
+municipality join is too coarse and distance is the usable measure.
+}
+
 \examples{
 # Offices per county code (pre-2020 scheme)
 table(substr(nav_kontor$enhet_nr, 1, 2))

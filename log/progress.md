@@ -5,6 +5,17 @@ Leses ved starten av hver økt for å gjenopprette kontekst.
 
 ---
 
+## 2026-09-27 — Koblingsavsnitt i dokumentasjonen
+
+`@section Joining with register data` lagt til i `?dagligvare` og
+`?nav_kontor`: nøkkel og nivå (virksomhetsnummer, bekreftet på S 2026-09-25;
+NORG `enhet_nr` med ledende null), rekkefølge på join (fra datasettet, slik
+at nuller beholdes), tidsdrift mot 2026-øyeblikksbildet, og hvordan en
+eksportert tabell med undertrykte celler leses (fraværende = 0, NA = liten,
+tall = eksakt). README oppdatert. Bygget, installert, pushet.
+
+---
+
 ## 2026-09-25 — Nytt datasett: `dagligvare`
 
 Dagligvarebutikker fra Enhetsregisteret (underenheter, NACE 47.110) med
