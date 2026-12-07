@@ -5,6 +5,24 @@ Leses ved starten av hver økt for å gjenopprette kontekst.
 
 ---
 
+## 2026-12-07 — Nytt datasett: `mlt_kutt_2025`
+
+Fallet i midlertidig lønnstilskudd (MLT) fra mai til desember 2025 for Navs
+12 fylkesenheter, fra Navs åpne statistikk. Laget fra en økt i `firms`, der
+tabellen trengs på S som foreløpig dose. Kilde er de rensede filene i
+`firms/data/open/clean/`; prep i `data-raw/prep_mlt_kutt_2025.R` (kun base R).
+Akershus er delt på kommune etter Navs enhetsliste. Ni undertrykte
+kommuneceller i desember 2025 er fordelt likt, og de to Viken-enhetene er
+merket `anslag`. 12 rader, 10 kolonner. Dokumentert på engelsk i
+`R/mlt_kutt_2025.R`, med egne avsnitt om inndelingen og om begrensningene.
+README og CLAUDE.md oppdatert. Bygget, installert, pushet.
+
+**Åpent:** tabellen er et utkast. Sesong, veksten før kuttet og geografi
+(bosted eller kontor) er ikke avklart, se `?mlt_kutt_2025`. Planen i `firms`
+er å bygge dosen fra registeret på S og bruke denne tabellen som kontroll.
+
+---
+
 ## 2026-09-27 — Koblingsavsnitt i dokumentasjonen
 
 `@section Joining with register data` lagt til i `?dagligvare` og

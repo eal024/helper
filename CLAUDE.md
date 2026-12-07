@@ -91,6 +91,7 @@ installasjonssteget. Installasjonen i seg selv går rent, og `tools::checkRd()`
 | `nav_enheter`     | Alle enheter på nav.no inkl. spesialenheter, 261 rader |
 | `nav_mottak`      | Publikumsmottak med besøksadresse og åpningstider, 365 rader |
 | `dagligvare`      | Dagligvarebutikker fra Brreg (NACE 47.110) med kjede, adresse, kommune, koordinater, 6 194 rader, per 2026-09-24 |
+| `mlt_kutt_2025`   | Fall i midlertidig lønnstilskudd mai–desember 2025 per Nav-fylkesenhet, fra åpne data, 12 rader. Utkast |
 
 ## Avhengigheter
 

@@ -160,6 +160,31 @@ d <- dagligvare[!dagligvare$kiosk & substr(dagligvare$geo_kvalitet, 1, 1) %in% c
 
 **Kilde:** [Enhetsregisteret](https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html) (NLOD), [Kartverkets adresse-API](https://ws.geonorge.no/adresser/v1) (CC BY 4.0). Uttrekk og geokoding i `phd-data/butikker/`, prep i `data-raw/prep_dagligvare.R`.
 
+### MLT-kuttet i 2025: `mlt_kutt_2025`
+
+Fallet i antall deltakere på midlertidig lønnstilskudd (MLT) fra mai til desember 2025, for Navs 12 fylkesenheter. Bygget fra Navs åpne statistikk. Et utkast, ikke en ferdig behandlingsvariabel.
+
+| Datasett | Innhold | Rader |
+|---|---|---|
+| `mlt_kutt_2025` | Én rad per fylkesenhet, nøkkel `nav_fylke_kode` | 12 |
+
+```r
+data(mlt_kutt_2025)
+
+# Kutt for en fylkeskode fra registerdata
+mlt_kutt_2025$kutt_pst[match("03", mlt_kutt_2025$nav_fylke_kode)]
+# [1] 77.8
+```
+
+**Fire ting å være klar over:**
+
+- **Realisert fall, ikke en regel.** `kutt_pst` er selv et utfall av kuttet.
+- **Sesongen er ikke tatt ut.** `fall_pst_2024` gir endringen i de samme månedene året før. Nordland falt 20 prosent i 2024 og 18 prosent i 2025.
+- **Akershus er delt på kommune.** Bærum, Asker og Jevnaker til Nav Vest-Viken, Lunner til Nav Innlandet, resten til Nav Øst-Viken. Desembertallene for de to Viken-enhetene hviler på undertrykte celler (`anslag`). 2024-tall mangler for de tre enhetene.
+- **Geografi.** Ikke sjekket om åpne data plasserer deltakeren etter bosted eller kontor.
+
+**Kilde:** Navs åpne statistikk over tiltaksdeltakere (TILT-filene på nav.no), lastet ned 2026-12-04. Rensing i `firms/code/R/2026-12-04_02_open_data_build.R`, prep i `data-raw/prep_mlt_kutt_2025.R`.
+
 ## Funksjoner
 
 ### `norwegian_to_ascii()`
